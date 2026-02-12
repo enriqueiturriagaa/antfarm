@@ -8,6 +8,7 @@ Started: 2026-02-11 05:47 ET
 - Dynamic imports used for command modules (e.g., `await import("./ant.js")`)
 - Build: `npm run build` runs `tsc -p tsconfig.json` + copies HTML + chmod
 - Tests: `node --test dist/<file>.test.js` (node:test + node:assert/strict)
+- Frontend CSS audit tests can parse `src/server/index.html` by splitting at the `/* ── Base` marker (tokens must stay above it)
 - ESM with NodeNext module resolution, `.js` extensions in imports
 
 ---
@@ -52,4 +53,13 @@ Started: 2026-02-11 05:47 ET
 - Light theme still works via toggle
 - Files changed: src/server/index.html, dist/server/index.html
 - **Learnings:** Setting data-theme on the HTML tag prevents flash of light theme before JS runs
+---
+
+## 2026-02-11 19:56 - US-005: Audit and remove all remaining hardcoded colors and raw values
+- Replaced remaining non-token rgba() usages in header UI (theme toggle + refresh note) with token references
+- Replaced raw border-radius values (6px/4px) with --radius-* tokens across header controls and badges
+- Added new header token: --header-note (defined in :root, [data-theme="dark"], and prefers-color-scheme block)
+- Added CSS audit tests to prevent regressions for hardcoded colors / raw radius / non-token box-shadows
+- Files changed: src/server/index.html, tests/ui-token-audit.test.ts
+- **Learnings:** A simple "split at /* ── Base" approach is a robust way to validate that tokens are the only place where raw colors live
 ---
