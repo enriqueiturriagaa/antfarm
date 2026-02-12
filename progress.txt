@@ -27,3 +27,14 @@ Started: 2026-02-11 05:47 ET
 - Files changed: `tests/ant.test.ts` (new)
 - **Learnings:** Node 22 runs .ts files directly with type stripping; tests in `tests/` use this approach
 ---
+
+## 2026-02-11 19:22 - US-002: Create a standardized Card component style with consistent radius, border, shadow, and padding
+- Updated .column to use --bg-card, --border, --radius-md, --shadow-sm with hover→--shadow-md
+- Updated .column-header to use --space-sm/--space-md padding, --border-divider, --accent-primary, --radius-md, letter-spacing:1px
+- Updated .card to use --bg-card, --radius-md, --space-md padding, --shadow-sm; hover elevates to --shadow-md (no bright border color)
+- Updated .step-row to use --bg-card, --radius-md, --space-sm/--space-md padding, --shadow-sm with hover→--shadow-md
+- Updated .cards container to use --space-sm for padding and gap
+- All border-radius, box-shadow, padding values in card/column/step-row now reference tokens
+- Files changed: src/server/index.html, dist/server/index.html
+- **Learnings:** Hover states should use shadow elevation (--shadow-md) rather than border-color changes for the muted aesthetic
+---
