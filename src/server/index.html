@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,106 +8,181 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono&display=swap" rel="stylesheet">
 <style>
-/* ── Theme tokens ──────────────────────────────────────────────── */
+/* ── Design Token System ───────────────────────────────────────── */
+/* Tokens are organized into logical groups:
+   1. Backgrounds   2. Text   3. Borders & Dividers
+   4. Shadows       5. Radius 6. Spacing
+   7. Accents       8. Header 9. Overlay & Code           */
+
 :root {
-  --bg-page: #FAF8F5;
-  --bg-surface: #fff;
-  --bg-surface-alt: #FAF8F5;
-  --bg-column-header: #f5f0e8;
+  /* ── 1. Background Layers ──────────────────────────────────── */
+  --bg-app: #FAF8F5;
+  --bg-sidebar: #f5f0e8;
+  --bg-card: #fff;
+  --bg-card-alt: #FAF8F5;
+  --bg-code: #FAF8F5;
+  /* Aliases for backward compat */
+  --bg-page: var(--bg-app);
+  --bg-surface: var(--bg-card);
+  --bg-surface-alt: var(--bg-card-alt);
+  --bg-column-header: var(--bg-sidebar);
+
+  /* ── 2. Text Hierarchy ─────────────────────────────────────── */
   --text-primary: #3A3226;
   --text-secondary: #8b8072;
   --text-tertiary: #5a5045;
+  --text-muted: #b0a89e;
+  --text-on-accent: #ffffff;
+
+  /* ── 3. Borders & Dividers ─────────────────────────────────── */
   --border: #D4C4A0;
   --border-light: #eee;
+  --border-divider: #e8e0d0;
+
+  /* ── 4. Shadow Levels ──────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(58, 50, 38, .08);
+  --shadow-md: 0 2px 8px rgba(58, 50, 38, .1);
+  --shadow-lg: 0 8px 32px rgba(58, 50, 38, .15);
+  /* Legacy aliases */
   --shadow: rgba(58, 50, 38, .1);
   --shadow-heavy: rgba(58, 50, 38, .15);
-  --overlay: rgba(58, 50, 38, .5);
 
-  /* Header */
-  --header-bg: #6B7F3B;
+  /* ── 5. Radius Scale ───────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* ── 6. Spacing Scale ──────────────────────────────────────── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* ── 7. Accent Palette ─────────────────────────────────────── */
+  /* Primary accent = green */
+  --accent-primary: #6B7F3B;
+  --accent-primary-subtle: rgba(107, 127, 59, .13);
+  --accent-green: var(--accent-primary);
+  --accent-green-subtle: var(--accent-primary-subtle);
+  /* Secondary accents (muted) */
+  --accent-teal: #3a9e8a;
+  --accent-teal-subtle: rgba(142, 207, 192, .2);
+  --accent-orange: #E8845C;
+  --accent-orange-subtle: rgba(232, 132, 92, .13);
+  --accent-orange-faint: rgba(232, 132, 92, .07);
+  --accent-muted: rgba(212, 196, 160, .27);
+  --accent-highlight: #D4E8A0;
+
+  /* ── 8. Header ─────────────────────────────────────────────── */
+  --header-bg: var(--accent-primary);
   --header-border: #5a6b32;
   --header-select-bg: #5a6b32;
   --header-select-border: #4a5a28;
+  --header-note: rgba(255, 255, 255, .75);
 
-  /* Accents — shared across themes */
-  --accent-green: #6B7F3B;
-  --accent-green-subtle: #6B7F3B22;
-  --accent-teal: #3a9e8a;
-  --accent-teal-subtle: #8ECFC033;
-  --accent-orange: #E8845C;
-  --accent-orange-subtle: #E8845C22;
-  --accent-muted: #D4C4A044;
-  --accent-orange-faint: #E8845C11;
-  --accent-highlight: #D4E8A0;
-
-  /* Pre/code */
-  --bg-code: #FAF8F5;
+  /* ── 9. Overlay ────────────────────────────────────────────── */
+  --overlay: rgba(58, 50, 38, .5);
 }
 
+/* ── Dark Theme ────────────────────────────────────────────────── */
 [data-theme="dark"] {
-  --bg-page: #1a1917;
-  --bg-surface: #262521;
-  --bg-surface-alt: #1f1e1b;
-  --bg-column-header: #2a2926;
-  --text-primary: #e0d8ce;
-  --text-secondary: #9a9088;
-  --text-tertiary: #b0a89e;
-  --border: #3d3a34;
-  --border-light: #333;
-  --shadow: rgba(0, 0, 0, .25);
-  --shadow-heavy: rgba(0, 0, 0, .4);
-  --overlay: rgba(0, 0, 0, .6);
+  /* Backgrounds — deep charcoal range */
+  --bg-app: #0f0f0f;
+  --bg-sidebar: #1e1e1e;
+  --bg-card: #1a1a1a;
+  --bg-card-alt: #151515;
+  --bg-code: #151515;
 
-  --header-bg: #2d3320;
-  --header-border: #3a4228;
-  --header-select-bg: #3a4228;
-  --header-select-border: #4a5438;
+  /* Text — low-contrast, muted off-whites */
+  --text-primary: #d4d4d4;
+  --text-secondary: #888888;
+  --text-tertiary: #999999;
+  --text-muted: #555555;
+  --text-on-accent: #e8e8e8;
 
-  --accent-green: #8fa74e;
-  --accent-green-subtle: rgba(143, 167, 78, .15);
-  --accent-teal: #6bc4b0;
-  --accent-teal-subtle: rgba(107, 196, 176, .15);
-  --accent-orange: #e8955f;
-  --accent-orange-subtle: rgba(232, 149, 95, .15);
-  --accent-muted: rgba(255, 255, 255, .06);
-  --accent-orange-faint: rgba(232, 149, 95, .08);
-  --accent-highlight: #b5cc80;
+  /* Borders — very subtle */
+  --border: #2a2a2a;
+  --border-light: #222222;
+  --border-divider: #262626;
 
-  --bg-code: #1f1e1b;
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .25);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, .45);
+  --shadow: rgba(0, 0, 0, .3);
+  --shadow-heavy: rgba(0, 0, 0, .45);
+
+  /* Accents — muted/soft tones */
+  --accent-primary: #33dd99;
+  --accent-primary-subtle: rgba(51, 221, 153, .12);
+  --accent-teal: #5ba8a0;
+  --accent-teal-subtle: rgba(91, 168, 160, .12);
+  --accent-orange: #c4855e;
+  --accent-orange-subtle: rgba(196, 133, 94, .12);
+  --accent-orange-faint: rgba(196, 133, 94, .06);
+  --accent-muted: rgba(255, 255, 255, .05);
+  --accent-highlight: #9ab86a;
+
+  /* Header — dark green-tinted background */
+  --header-bg: #131a12;
+  --header-border: #1e2a1a;
+  --header-select-bg: #1e2a1a;
+  --header-select-border: #2a3a24;
+
+  /* Overlay */
+  --overlay: rgba(0, 0, 0, .65);
 }
 
 /* ── Auto dark mode when no explicit preference ───────────────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-page: #1a1917;
-    --bg-surface: #262521;
-    --bg-surface-alt: #1f1e1b;
-    --bg-column-header: #2a2926;
-    --text-primary: #e0d8ce;
-    --text-secondary: #9a9088;
-    --text-tertiary: #b0a89e;
-    --border: #3d3a34;
-    --border-light: #333;
-    --shadow: rgba(0, 0, 0, .25);
-    --shadow-heavy: rgba(0, 0, 0, .4);
-    --overlay: rgba(0, 0, 0, .6);
+    /* Backgrounds — deep charcoal range */
+    --bg-app: #0f0f0f;
+    --bg-sidebar: #1e1e1e;
+    --bg-card: #1a1a1a;
+    --bg-card-alt: #151515;
+    --bg-code: #151515;
 
-    --header-bg: #2d3320;
-    --header-border: #3a4228;
-    --header-select-bg: #3a4228;
-    --header-select-border: #4a5438;
+    /* Text — low-contrast, muted off-whites */
+    --text-primary: #d4d4d4;
+    --text-secondary: #888888;
+    --text-tertiary: #999999;
+    --text-muted: #555555;
+    --text-on-accent: #e8e8e8;
 
-    --accent-green: #8fa74e;
-    --accent-green-subtle: rgba(143, 167, 78, .15);
-    --accent-teal: #6bc4b0;
-    --accent-teal-subtle: rgba(107, 196, 176, .15);
-    --accent-orange: #e8955f;
-    --accent-orange-subtle: rgba(232, 149, 95, .15);
-    --accent-muted: rgba(255, 255, 255, .06);
-    --accent-orange-faint: rgba(232, 149, 95, .08);
-    --accent-highlight: #b5cc80;
+    /* Borders — very subtle */
+    --border: #2a2a2a;
+    --border-light: #222222;
+    --border-divider: #262626;
 
-    --bg-code: #1f1e1b;
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .25);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, .3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, .45);
+    --shadow: rgba(0, 0, 0, .3);
+    --shadow-heavy: rgba(0, 0, 0, .45);
+
+    /* Accents — muted/soft tones */
+    --accent-primary: #33dd99;
+    --accent-primary-subtle: rgba(51, 221, 153, .12);
+    --accent-teal: #5ba8a0;
+    --accent-teal-subtle: rgba(91, 168, 160, .12);
+    --accent-orange: #c4855e;
+    --accent-orange-subtle: rgba(196, 133, 94, .12);
+    --accent-orange-faint: rgba(196, 133, 94, .06);
+    --accent-muted: rgba(255, 255, 255, .05);
+    --accent-highlight: #9ab86a;
+
+    /* Header — dark green-tinted background */
+    --header-bg: #131a12;
+    --header-border: #1e2a1a;
+    --header-select-bg: #1e2a1a;
+    --header-select-border: #2a3a24;
+    --header-note: rgba(232, 232, 232, .65);
+
+    /* Overlay */
+    --overlay: rgba(0, 0, 0, .65);
   }
 }
 
@@ -115,27 +190,28 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-page);color:var(--text-primary);min-height:100vh}
 header{background:var(--header-bg);border-bottom:2px solid var(--header-border);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header img{height:36px;border-radius:6px}
-header h1{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;color:#fff;letter-spacing:0}
+header img{height:36px;border-radius:var(--radius-sm)}
+header h1{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;color:var(--text-on-accent);letter-spacing:0}
 header h1 span{color:var(--accent-highlight)}
-select{background:var(--header-select-bg);color:#fff;border:1px solid var(--header-select-border);border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer}
-select option{background:var(--header-select-bg);color:#fff}
-select:focus{outline:none;border-color:#8ECFC0}
+select{background:var(--header-select-bg);color:var(--text-on-accent);border:1px solid var(--header-select-border);border-radius:var(--radius-sm);padding:var(--space-xs) calc(var(--space-md) - var(--space-xs));font-size:14px;cursor:pointer}
+select option{background:var(--header-select-bg);color:var(--text-on-accent)}
+select:focus{outline:none;border-color:var(--accent-teal)}
 
 /* ── Theme toggle ─────────────────────────────────────────────── */
-.theme-toggle{background:none;border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;cursor:pointer;padding:5px 8px;font-size:16px;line-height:1;transition:border-color .15s}
-.theme-toggle:hover{border-color:rgba(255,255,255,.5)}
+.theme-toggle{background:none;border:1px solid var(--header-select-border);border-radius:var(--radius-sm);color:var(--text-on-accent);cursor:pointer;padding:var(--space-xs) var(--space-sm);font-size:16px;line-height:1;transition:border-color .15s,background .15s}
+.theme-toggle:hover{border-color:var(--header-border);background:var(--accent-muted)}
 
 /* ── Board ─────────────────────────────────────────────────────── */
 .board{display:flex;gap:16px;padding:24px;overflow-x:auto;min-height:calc(100vh - 65px)}
-.column{min-width:240px;flex:1;background:var(--bg-surface);border:none;border-radius:8px;display:flex;flex-direction:column;box-shadow:0 2px 8px var(--shadow)}
-.column-header{padding:12px 16px;border-bottom:1px solid var(--border-light);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-green);background:var(--bg-column-header);border-radius:8px 8px 0 0}
-.column-header .count{background:var(--accent-green);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:8px}
-.cards{padding:8px;flex:1;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.column{min-width:240px;flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:box-shadow .15s}
+.column:hover{box-shadow:var(--shadow-md)}
+.column-header{padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--border-divider);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent-primary);background:var(--bg-column-header);border-radius:var(--radius-md) var(--radius-md) 0 0}
+.column-header .count{background:var(--accent-primary);color:var(--text-on-accent);border-radius:var(--radius-sm);padding:1px 8px;font-size:11px;margin-left:var(--space-sm)}
+.cards{padding:var(--space-sm);flex:1;display:flex;flex-direction:column;gap:var(--space-sm);overflow-y:auto}
 
 /* ── Cards ─────────────────────────────────────────────────────── */
-.card{background:var(--bg-surface-alt);border:1px solid var(--border);border-radius:6px;padding:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--accent-orange);box-shadow:0 2px 8px var(--accent-orange-subtle)}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:var(--space-md);cursor:pointer;transition:border-color .15s,box-shadow .15s;box-shadow:var(--shadow-sm)}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--border)}
 .card-title{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-meta{font-size:11px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center}
 .card.done{border-left:3px solid var(--accent-green)}
@@ -144,17 +220,35 @@ select:focus{outline:none;border-color:#8ECFC0}
 /* ── Overlay / Panel ───────────────────────────────────────────── */
 .overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--overlay);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s}
 .overlay.open{opacity:1;pointer-events:auto}
-.panel{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:640px;max-height:85vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 8px 32px var(--shadow-heavy)}
-.panel-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--text-secondary);font-size:20px;cursor:pointer;padding:4px 8px;border-radius:4px}
-.panel-close:hover{color:var(--text-primary);background:var(--bg-column-header)}
-.panel h2{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:4px;padding-right:40px}
-.panel-task{font-size:13px;color:var(--text-secondary);margin-bottom:16px;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow-y:auto;line-height:1.5}
-.panel-meta{display:flex;gap:12px;margin-bottom:20px;font-size:12px;color:var(--text-secondary);flex-wrap:wrap}
-.panel-meta span{display:flex;align-items:center;gap:4px}
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);width:90%;max-width:640px;max-height:85vh;overflow-y:auto;padding:var(--space-lg);position:relative;box-shadow:var(--shadow-lg)}
+.panel-close{position:absolute;top:var(--space-sm);right:var(--space-md);background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer;padding:var(--space-xs) var(--space-sm);border-radius:var(--radius-sm);transition:color .15s,background .15s}
+.panel-close:hover{color:var(--text-primary);background:var(--accent-muted)}
+.panel h2{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:var(--space-xs);padding-right:40px}
+.panel-task{font-size:13px;color:var(--text-secondary);margin-bottom:var(--space-md);white-space:pre-wrap;word-break:break-word;max-height:120px;overflow-y:auto;line-height:1.5}
+.panel-meta{display:flex;gap:var(--space-md);margin-bottom:var(--space-lg);font-size:12px;color:var(--text-secondary);flex-wrap:wrap}
+.panel-meta span{display:flex;align-items:center;gap:var(--space-xs)}
+
+/* ── Panel sections ────────────────────────────────────────────── */
+.panel-section{margin-top:var(--space-lg);border-top:1px solid var(--border);padding-top:var(--space-lg)}
+.panel-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-md)}
+.panel-section h3{font-size:15px;font-weight:600;color:var(--text-primary)}
+.panel-section-count{font-size:13px;font-weight:600;color:var(--accent-primary)}
+.panel-section-scroll{max-height:300px;overflow-y:auto}
+.progress-bar-track{background:var(--accent-muted);border-radius:var(--radius-sm);height:8px;margin-bottom:var(--space-md);overflow:hidden}
+.progress-bar-fill{background:var(--accent-primary);height:100%;border-radius:var(--radius-sm);transition:width .3s}
+.activity-row{display:flex;gap:var(--space-md);padding:var(--space-xs) 0;font-size:12px;line-height:1.5;border-bottom:1px solid var(--border-light)}
+.activity-time{color:var(--text-secondary);font-family:'Geist Mono',monospace;flex-shrink:0;min-width:44px}
+.activity-agent{color:var(--accent-teal);font-family:'Geist Mono',monospace;min-width:70px;flex-shrink:0}
+.activity-desc{color:var(--text-primary)}
+.story-ac-label{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--accent-primary);margin-bottom:var(--space-xs)}
+.story-ac-item{display:flex;align-items:flex-start;gap:6px;margin-bottom:3px;cursor:default}
+.story-output-pre{margin-top:6px;padding:var(--space-sm);background:var(--bg-code);border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'Geist Mono',monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow-y:auto}
+.story-chevron-btn{color:var(--text-secondary);font-size:10px;transition:transform .15s;display:inline-block}
 
 /* ── Steps ─────────────────────────────────────────────────────── */
 .steps-list{display:flex;flex-direction:column;gap:8px}
-.step-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg-surface-alt);border:1px solid var(--border);border-radius:6px}
+.step-row{display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-sm) var(--space-md);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);transition:box-shadow .15s}
+.step-row:hover{box-shadow:var(--shadow-md)}
 .step-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
 .step-icon.done{background:var(--accent-green-subtle);color:var(--accent-green)}
 .step-icon.running{background:var(--accent-teal-subtle);color:var(--accent-teal)}
@@ -166,7 +260,7 @@ select:focus{outline:none;border-color:#8ECFC0}
 .step-status{font-size:11px;text-transform:uppercase;font-weight:600}
 
 /* ── Badges ────────────────────────────────────────────────────── */
-.badge{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;text-transform:uppercase}
+.badge{font-size:10px;font-weight:600;padding:calc(var(--space-xs) / 2) var(--space-sm);border-radius:var(--radius-sm);text-transform:uppercase}
 .badge-running{background:var(--accent-teal-subtle);color:var(--accent-teal)}
 .badge-done,.badge-completed{background:var(--accent-green-subtle);color:var(--accent-green)}
 .badge-failed,.badge-error{background:var(--accent-orange-subtle);color:var(--accent-orange)}
@@ -176,7 +270,7 @@ select:focus{outline:none;border-color:#8ECFC0}
 
 /* ── Misc ──────────────────────────────────────────────────────── */
 .empty{color:var(--text-secondary);font-size:12px;text-align:center;padding:24px 8px}
-.refresh-note{color:rgba(255,255,255,.6);font-size:11px;margin-left:auto}
+.refresh-note{color:var(--header-note);font-size:11px;margin-left:auto}
 @media(max-width:768px){.board{flex-direction:column}.column{min-width:unset}}
 .story-open{display:block!important}
 .story-chevron-open{transform:rotate(90deg)}
@@ -346,16 +440,16 @@ async function loadActivity(runId) {
     const time = t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
     const agent = evt.agentId ? evt.agentId.split('/').pop() : '';
     const desc = formatEventDesc(evt);
-    return `<div style="display:flex;gap:12px;padding:4px 0;font-size:12px;line-height:1.5;border-bottom:1px solid var(--border-light)">
-      <span style="color:var(--text-secondary);font-family:'Geist Mono',monospace;flex-shrink:0;min-width:44px">${time}</span>
-      <span style="color:var(--accent-teal);font-family:'Geist Mono',monospace;min-width:70px;flex-shrink:0">${esc(agent)}</span>
-      <span style="color:var(--text-primary)">${esc(desc)}</span>
+    return `<div class="activity-row">
+      <span class="activity-time">${time}</span>
+      <span class="activity-agent">${esc(agent)}</span>
+      <span class="activity-desc">${esc(desc)}</span>
     </div>`;
   }).join('');
   panel.innerHTML = `
-    <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px">
-      <h3 style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px">Activity</h3>
-      <div style="max-height:300px;overflow-y:auto">${rows}</div>
+    <div class="panel-section">
+      <div class="panel-section-header"><h3>Activity</h3></div>
+      <div class="panel-section-scroll">${rows}</div>
     </div>
   `;
 }
@@ -372,13 +466,13 @@ async function loadStories(runId) {
   const done = stories.filter(s => s.status === 'done').length;
   const pct = Math.round((done / stories.length) * 100);
   panel.innerHTML = `
-    <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <h3 style="font-size:15px;font-weight:600;color:var(--text-primary)">Stories</h3>
-        <span style="font-size:13px;font-weight:600;color:var(--accent-green)">${done} / ${stories.length} done</span>
+    <div class="panel-section">
+      <div class="panel-section-header">
+        <h3>Stories</h3>
+        <span class="panel-section-count">${done} / ${stories.length} done</span>
       </div>
-      <div style="background:var(--accent-muted);border-radius:4px;height:8px;margin-bottom:16px;overflow:hidden">
-        <div style="background:var(--accent-green);height:100%;width:${pct}%;border-radius:4px;transition:width .3s"></div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         ${stories.map((s, i) => {
@@ -386,7 +480,7 @@ async function loadStories(runId) {
           const icon = stepIcons[st] || '○';
           let ac = [];
           try { ac = JSON.parse(s.acceptance_criteria || '[]'); } catch { ac = [s.acceptance_criteria]; }
-          const retryInfo = s.retry_count > 0 ? ` <span style="color:var(--accent-orange);font-size:10px">(retry ${s.retry_count})</span>` : '';
+          const retryInfo = s.retry_count > 0 ? ` <span class="badge badge-failed" style="font-size:10px">(retry ${s.retry_count})</span>` : '';
           const hasDetails = s.description || ac.length > 0 || s.output;
           const toggleAttr = hasDetails ? `onclick="this.querySelector('.story-details').classList.toggle('story-open');this.querySelector('.story-chevron').classList.toggle('story-chevron-open')" style="cursor:pointer"` : '';
           return `<div class="step-row" style="flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden" ${toggleAttr}>
@@ -394,12 +488,12 @@ async function loadStories(runId) {
               <div class="step-icon ${st}">${icon}</div>
               <div class="step-name" style="flex:1">${s.story_id}: ${s.title}${retryInfo}</div>
               <div class="step-status"><span class="badge badge-${st}">${st}</span></div>
-              ${hasDetails ? '<span class="story-chevron" style="color:var(--text-secondary);font-size:10px;transition:transform .15s;display:inline-block">▶</span>' : ''}
+              ${hasDetails ? '<span class="story-chevron story-chevron-btn">▶</span>' : ''}
             </div>
             ${hasDetails ? `<div class="story-details" style="display:none;padding:0 12px 12px 44px;font-size:12px;color:var(--text-tertiary);line-height:1.6">
-              ${s.description ? `<div style="margin-bottom:8px">${esc(s.description)}</div>` : ''}
-              ${ac.length > 0 ? `<div style="margin-bottom:8px"><div style="font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--accent-green);margin-bottom:4px">Acceptance Criteria</div>${ac.map(c => `<label style="display:flex;align-items:flex-start;gap:6px;margin-bottom:3px;cursor:default"><span style="color:var(${st==='done'?'--accent-green':'--border'});flex-shrink:0">${st==='done'?'☑':'☐'}</span><span>${esc(c)}</span></label>`).join('')}</div>` : ''}
-              ${s.output ? `<details style="margin-top:4px" onclick="event.stopPropagation()"><summary style="font-size:11px;color:var(--text-secondary);cursor:pointer;font-weight:500">Output</summary><pre style="margin-top:6px;padding:8px;background:var(--bg-code);border:1px solid var(--border);border-radius:4px;font-family:'Geist Mono',monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow-y:auto">${esc(s.output)}</pre></details>` : ''}
+              ${s.description ? `<div style="margin-bottom:var(--space-sm)">${esc(s.description)}</div>` : ''}
+              ${ac.length > 0 ? `<div style="margin-bottom:var(--space-sm)"><div class="story-ac-label">Acceptance Criteria</div>${ac.map(c => `<label class="story-ac-item"><span style="color:var(${st==='done'?'--accent-primary':'--border'});flex-shrink:0">${st==='done'?'☑':'☐'}</span><span>${esc(c)}</span></label>`).join('')}</div>` : ''}
+              ${s.output ? `<details style="margin-top:var(--space-xs)" onclick="event.stopPropagation()"><summary style="font-size:11px;color:var(--text-secondary);cursor:pointer;font-weight:500">Output</summary><pre class="story-output-pre">${esc(s.output)}</pre></details>` : ''}
             </div>` : ''}
           </div>`;
         }).join('')}
@@ -421,7 +515,8 @@ setInterval(() => { if (currentWf) loadRuns(); }, 30000);
   function getEffectiveTheme() {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    // Default to dark theme; respect explicit light preference
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
 
   function applyTheme(theme) {

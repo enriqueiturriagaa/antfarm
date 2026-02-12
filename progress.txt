@@ -8,6 +8,7 @@ Started: 2026-02-11 05:47 ET
 - Dynamic imports used for command modules (e.g., `await import("./ant.js")`)
 - Build: `npm run build` runs `tsc -p tsconfig.json` + copies HTML + chmod
 - Tests: `node --test dist/<file>.test.js` (node:test + node:assert/strict)
+- Frontend CSS audit tests can parse `src/server/index.html` by splitting at the `/* ── Base` marker (tokens must stay above it)
 - ESM with NodeNext module resolution, `.js` extensions in imports
 
 ---
@@ -26,4 +27,39 @@ Started: 2026-02-11 05:47 ET
 - All acceptance criteria verified: CLI works, hidden from help, tests pass, build passes
 - Files changed: `tests/ant.test.ts` (new)
 - **Learnings:** Node 22 runs .ts files directly with type stripping; tests in `tests/` use this approach
+---
+
+## 2026-02-11 19:22 - US-002: Create a standardized Card component style with consistent radius, border, shadow, and padding
+- Updated .column to use --bg-card, --border, --radius-md, --shadow-sm with hover→--shadow-md
+- Updated .column-header to use --space-sm/--space-md padding, --border-divider, --accent-primary, --radius-md, letter-spacing:1px
+- Updated .card to use --bg-card, --radius-md, --space-md padding, --shadow-sm; hover elevates to --shadow-md (no bright border color)
+- Updated .step-row to use --bg-card, --radius-md, --space-sm/--space-md padding, --shadow-sm with hover→--shadow-md
+- Updated .cards container to use --space-sm for padding and gap
+- All border-radius, box-shadow, padding values in card/column/step-row now reference tokens
+- Files changed: src/server/index.html, dist/server/index.html
+- **Learnings:** Hover states should use shadow elevation (--shadow-md) rather than border-color changes for the muted aesthetic
+---
+
+## 2026-02-11 19:32 - US-003: Apply dark-first theme defaults and refine dark palette for cohesive look
+- Set `data-theme="dark"` on `<html>` element for before-first-paint dark mode
+- Changed `getEffectiveTheme()` to default to dark (checks `prefers-color-scheme: light` instead of dark)
+- Refined dark palette: app bg #0f0f0f, card #1a1a1a, sidebar #1e1e1e (deep charcoal range)
+- Text: primary #d4d4d4 (not pure white), secondary #888, muted #555
+- Borders: subtle #2a2a2a range
+- Green accent: #33dd99 (soft muted green, visible but not neon)
+- Teal/orange accents desaturated: #5ba8a0, #c4855e
+- Header: dark green-tinted #131a12
+- Kept all three theme blocks in sync: [data-theme="dark"], @media prefers-color-scheme
+- Light theme still works via toggle
+- Files changed: src/server/index.html, dist/server/index.html
+- **Learnings:** Setting data-theme on the HTML tag prevents flash of light theme before JS runs
+---
+
+## 2026-02-11 19:56 - US-005: Audit and remove all remaining hardcoded colors and raw values
+- Replaced remaining non-token rgba() usages in header UI (theme toggle + refresh note) with token references
+- Replaced raw border-radius values (6px/4px) with --radius-* tokens across header controls and badges
+- Added new header token: --header-note (defined in :root, [data-theme="dark"], and prefers-color-scheme block)
+- Added CSS audit tests to prevent regressions for hardcoded colors / raw radius / non-token box-shadows
+- Files changed: src/server/index.html, tests/ui-token-audit.test.ts
+- **Learnings:** A simple "split at /* ── Base" approach is a robust way to validate that tokens are the only place where raw colors live
 ---
