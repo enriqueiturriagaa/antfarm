@@ -38,3 +38,18 @@ Started: 2026-02-11 05:47 ET
 - Files changed: src/server/index.html, dist/server/index.html
 - **Learnings:** Hover states should use shadow elevation (--shadow-md) rather than border-color changes for the muted aesthetic
 ---
+
+## 2026-02-11 19:32 - US-003: Apply dark-first theme defaults and refine dark palette for cohesive look
+- Set `data-theme="dark"` on `<html>` element for before-first-paint dark mode
+- Changed `getEffectiveTheme()` to default to dark (checks `prefers-color-scheme: light` instead of dark)
+- Refined dark palette: app bg #0f0f0f, card #1a1a1a, sidebar #1e1e1e (deep charcoal range)
+- Text: primary #d4d4d4 (not pure white), secondary #888, muted #555
+- Borders: subtle #2a2a2a range
+- Green accent: #33dd99 (soft muted green, visible but not neon)
+- Teal/orange accents desaturated: #5ba8a0, #c4855e
+- Header: dark green-tinted #131a12
+- Kept all three theme blocks in sync: [data-theme="dark"], @media prefers-color-scheme
+- Light theme still works via toggle
+- Files changed: src/server/index.html, dist/server/index.html
+- **Learnings:** Setting data-theme on the HTML tag prevents flash of light theme before JS runs
+---
